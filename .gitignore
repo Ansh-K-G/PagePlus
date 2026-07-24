@@ -1,0 +1,11 @@
+# Environment files
+.env
+
+# Personal notes
+Notes/
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
