@@ -3,7 +3,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import ReportCard from './ReportCard';
 import ErrorDialog from './ErrorDialog';
-
+const API_URL = import.meta.env.VITE_API_URL;
 const AuditForm = () => {
 
   const [Url, setUrl] = useState("");
@@ -11,8 +11,8 @@ const AuditForm = () => {
   const [error, setError] = useState(null);
   const submitHandler = (e) => {
     e.preventDefault();
-    console.log("Sending Request to " , `${import.meta.env.VITE_API_URL}/audit`)
-    axios.post(`${import.meta.env.VITE_API_URL}/audit`, {
+    console.log("Sending Request to " , "https://pageplus.onrender.com/api/audit")
+    axios.post("https://pageplus.onrender.com/api/audit", {
       url: Url
     })
       .then((response) => {
