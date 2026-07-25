@@ -11,6 +11,7 @@ const AuditForm = () => {
   const [error, setError] = useState(null);
   const submitHandler = (e) => {
     e.preventDefault();
+    console.log("Sending Request to " , `${import.meta.env.VITE_PROD_API_URL}/audit`)
     axios.post(`${import.meta.env.VITE_PROD_API_URL}/audit`, {
       url: Url
     })
