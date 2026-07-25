@@ -12,7 +12,10 @@ const AuditForm = () => {
   const submitHandler = (e) => {
     e.preventDefault();
     console.log("Sending Request to " , "https://pageplus.onrender.com/api/audit")
-    axios.post("https://pageplus.onrender.com/api/audit", {
+    // axios.post("https://pageplus.onrender.com/api/audit", {
+    //   url: Url
+    // })
+    axios.post("http://localhost:5173/api/audit", {
       url: Url
     })
       .then((response) => {
@@ -29,7 +32,7 @@ const AuditForm = () => {
   };
 
   return (
-    <>
+    <div className='h-full w-full flex flex-col justify-center'>
       <article
         className='
           h-full 
@@ -126,11 +129,11 @@ const AuditForm = () => {
         </div>
       ) : (
         report && 
-        <div className='bg-white h-full w-full'>
+        <div className='mt-400 flex items-center justify-center w-full bg-white'>
           <ReportCard report={report} />
         </div>
       )}
-    </>
+    </div>
   )
 }
 

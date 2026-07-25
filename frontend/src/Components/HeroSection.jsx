@@ -3,8 +3,10 @@ import AuditForm from './AuditForm'
 const HeroSection = () => {
   return (
     <div 
+        id='hero'
         className='
-            h-full 
+            h-screen
+            overflow-y-auto 
             w-full 
             bg-blue-300 
             hover:shadow-lg/50 
@@ -45,6 +47,8 @@ const HeroSection = () => {
         </h2 >
 
       <AuditForm />
+
+      
 
     </div>
   )

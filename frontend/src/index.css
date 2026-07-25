@@ -13,3 +13,7 @@
 /* *{
     border: 2px solid green;
 } */
+
+#hero ::-webkit-scrollbar{
+    display: none;
+}

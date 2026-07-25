@@ -7,7 +7,7 @@ const app = express();
 app.use(
     cors({
         origin: [
-            process.env.CLIENT_URL,
+            'http://localhost:3000',
             'https://page-plus-murex.vercel.app'
         ],
         methods: ["GET", "POST"],
