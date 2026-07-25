@@ -6,7 +6,6 @@ export default defineConfig({
   server:{
     proxy:{
       '/api':'https://pageplus.onrender.com'
-
     }
   },
   plugins: [react(),

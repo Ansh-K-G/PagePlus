@@ -8,7 +8,7 @@ app.use(
     cors({
         origin: [
             process.env.CLIENT_URL,
-            process.env.PRODUCTION_CLIENT_URL
+            'https://page-plus-murex.vercel.app'
         ],
         methods: ["GET", "POST"],
         credentials: true
