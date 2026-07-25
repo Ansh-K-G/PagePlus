@@ -12,10 +12,7 @@ const AuditForm = () => {
   const submitHandler = (e) => {
     e.preventDefault();
     console.log("Sending Request to " , "https://pageplus.onrender.com/api/audit")
-    // axios.post("https://pageplus.onrender.com/api/audit", {
-    //   url: Url
-    // })
-    axios.post("http://localhost:5173/api/audit", {
+    axios.post("https://pageplus.onrender.com/api/audit", {
       url: Url
     })
       .then((response) => {
