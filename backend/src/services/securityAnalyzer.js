@@ -1,6 +1,5 @@
 import axios from "axios";
 
-
 export async function analyzeSecurity(url){
 
     try{
@@ -11,11 +10,8 @@ export async function analyzeSecurity(url){
             validateStatus: () => true
         });
 
-
         const headers = response.headers;
         const html = response.data;
-
-
 
         // Run all security checks
 
@@ -27,8 +23,6 @@ export async function analyzeSecurity(url){
 
         const mixedContentCheck = checkMixedContent(url, html);
 
-
-
         // Calculate score
 
         const score = calculateSecurityScore({
@@ -38,27 +32,12 @@ export async function analyzeSecurity(url){
             mixedContentCheck
         });
 
-
-
         return {
-
             score,
-
-            https:
-                httpsCheck,
-
-
-            headers:
-                headerCheck,
-
-
-            cookies:
-                cookieCheck,
-
-
-            mixedContent:
-                mixedContentCheck
-
+            https: httpsCheck,
+            headers: headerCheck,
+            cookies: cookieCheck,
+            mixedContent: mixedContentCheck
         };
 
 
@@ -67,14 +46,8 @@ export async function analyzeSecurity(url){
         throw new Error(
             "Security analysis failed: " + error.message
         );
-
     }
-
 }
-
-
-
-
 
 // -------------------------
 // HTTPS CHECK
@@ -84,25 +57,17 @@ function checkHTTPS(url){
 
     const parsedURL = new URL(url);
 
-
     return {
 
         enabled:
             parsedURL.protocol === "https:",
 
-
         message:
             parsedURL.protocol === "https:"
             ? "Website uses HTTPS"
             : "Website does not use HTTPS"
-
     };
-
 }
-
-
-
-
 
 // -------------------------
 // SECURITY HEADERS CHECK
@@ -110,50 +75,37 @@ function checkHTTPS(url){
 
 function checkSecurityHeaders(headers){
 
-
     const securityHeaders = {
-
 
         contentSecurityPolicy:
             Boolean(
                 headers["content-security-policy"]
             ),
 
-
         strictTransportSecurity:
             Boolean(
                 headers["strict-transport-security"]
             ),
-
 
         xFrameOptions:
             Boolean(
                 headers["x-frame-options"]
             ),
 
-
         xContentTypeOptions:
             Boolean(
                 headers["x-content-type-options"]
             ),
 
-
         referrerPolicy:
             Boolean(
                 headers["referrer-policy"]
             )
-
     };
-
-
 
     return securityHeaders;
 
 }
-
-
-
-
 
 // -------------------------
 // COOKIE SECURITY CHECK
@@ -161,10 +113,7 @@ function checkSecurityHeaders(headers){
 
 function checkCookies(headers){
 
-
     const cookies = headers["set-cookie"];
-
-
 
     if(!cookies){
 
@@ -177,46 +126,30 @@ function checkCookies(headers){
             httpOnly:false,
 
             sameSite:false
-
         };
-
     }
-
-
 
     return {
 
-
         found:true,
-
 
         secure:
             cookies.every(cookie =>
                 cookie.includes("Secure")
             ),
 
-
-
         httpOnly:
             cookies.every(cookie =>
                 cookie.includes("HttpOnly")
             ),
 
-
-
         sameSite:
             cookies.every(cookie =>
                 cookie.includes("SameSite")
             )
-
     };
 
-
 }
-
-
-
-
 
 // -------------------------
 // MIXED CONTENT CHECK
@@ -224,11 +157,8 @@ function checkCookies(headers){
 
 function checkMixedContent(url, html){
 
-
     const isHTTPS =
         new URL(url).protocol === "https:";
-
-
 
     if(!isHTTPS){
 
@@ -242,21 +172,15 @@ function checkMixedContent(url, html){
 
     }
 
-
-
     const hasHTTPResources =
         html.includes('src="http://')
         ||
         html.includes('href="http://');
 
-
-
     return {
-
 
         detected:
             hasHTTPResources,
-
 
         message:
             hasHTTPResources
@@ -266,13 +190,7 @@ function checkMixedContent(url, html){
             "No mixed content detected"
 
     };
-
-
 }
-
-
-
-
 
 // -------------------------
 // SECURITY SCORE
@@ -280,39 +198,27 @@ function checkMixedContent(url, html){
 
 function calculateSecurityScore(checks){
 
-
     let score = 0;
-
-
 
     // HTTPS
     if(checks.httpsCheck.enabled)
         score += 30;
 
-
-
     // Headers
     const headers =
         checks.headerCheck;
 
-
-
     if(headers.contentSecurityPolicy)
         score += 15;
-
 
     if(headers.strictTransportSecurity)
         score += 15;
 
-
     if(headers.xFrameOptions)
         score += 10;
 
-
     if(headers.xContentTypeOptions)
         score += 10;
-
-
 
     // Cookies
 
@@ -323,15 +229,10 @@ function calculateSecurityScore(checks){
     if(checks.cookieCheck.httpOnly)
         score += 5;
 
-
-
     // Mixed content
 
     if(!checks.mixedContentCheck.detected)
         score += 10;
 
-
-
     return score;
-
 }
